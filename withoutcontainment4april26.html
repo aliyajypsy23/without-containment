@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>without containment — option b</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;1,9..144,200;1,9..144,300&family=Space+Grotesk:wght@400;700&family=Epilogue:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #FFFFFF;
+      --sand-warm: #F0E8DC;
+      --ink: #181210;
+      --ink-mid: #4A3728;
+      --rose: #C4826A;
+      --rose-light: #E8C4B4;
+      --mist: #B0A090;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 300;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 2.5rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(180,160,144,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-transform: lowercase;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* HERO — full bleed single image with large type overlay */
+    .hero {
+      padding-top: 5.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-image-wrap {
+      width: 100%;
+      height: 65vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) saturate(0.85);
+    }
+
+    .hero-text-block {
+      padding: 3.5rem 2.5rem 4rem;
+    }
+
+    .hero-tag {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: lowercase;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: clamp(4rem, 10vw, 10rem);
+      line-height: 0.92;
+      color: #6B7A4A;
+      max-width: 800px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-meta {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .hero-meta a {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: lowercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--mist);
+      padding-bottom: 0.3rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-meta a:hover { color: var(--rose); border-color: var(--rose); }
+
+    .hero-line {
+      width: 60px;
+      height: 1px;
+      background: var(--mist);
+    }
+
+    /* INTRO STRIP */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      padding: 5rem 2.5rem;
+      border-bottom: 1px solid var(--sand-warm);
+    }
+
+    .intro-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mist);
+      padding-top: 0.4rem;
+    }
+
+    .intro-text {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      line-height: 1.4;
+      color: var(--ink-mid);
+    }
+
+    .intro-text em { font-style: italic; color: var(--rose); }
+
+    /* GALLERY — alternating editorial layout */
+    .gallery { padding: 0 2.5rem 5rem; }
+
+    .gallery-section {
+      border-top: 1px solid var(--sand-warm);
+      padding-top: 3rem;
+      margin-bottom: 5rem;
+    }
+
+    .gallery-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3rem;
+    }
+
+    .gs-num {
+      font-family: 'Fraunces', serif;
+      font-size: 0.75rem;
+      font-weight: 200;
+      color: var(--rose);
+      letter-spacing: 0.1em;
+    }
+
+    .gs-title {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem;
+      font-weight: 200;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .gs-desc {
+      font-size: 0.78rem;
+      line-height: 1.8;
+      color: var(--mist);
+      max-width: 300px;
+      text-align: right;
+    }
+
+    /* digital grid — asymmetric with one large lead */
+    .grid-digital {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: 400px 280px;
+      gap: 10px;
+    }
+
+    .grid-digital .gi:nth-child(1) { grid-row: span 2; }
+
+    /* analog grid — horizontal strips */
+    .grid-analog {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr 1fr;
+      grid-template-rows: 320px 320px;
+      gap: 10px;
+    }
+
+    .grid-analog .gi:nth-child(3) { grid-row: span 2; }
+
+    .gi {
+      overflow: hidden;
+      position: relative;
+      background: var(--sand-warm);
+    }
+
+    .gi img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gi:hover img { transform: scale(1.05); }
+
+    .gi-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253,250,246,0);
+      transition: color 0.3s;
+    }
+    .gi:hover .gi-label { color: rgba(253,250,246,0.85); }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+
+    .about-img-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88) saturate(0.75);
+    }
+
+    .about-body {
+      background: var(--ink);
+      padding: 5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 2rem;
+    }
+
+    .about-heading {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.2;
+      color: #FDFAF6;
+      margin-bottom: 2rem;
+    }
+
+    .about-heading em { font-style: italic; color: var(--rose); }
+
+    .about-body p {
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: rgba(253,250,246,0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--rose);
+      margin: 2.5rem 0;
+    }
+
+    .about-nums {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .about-num-val {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: 2rem;
+      color: var(--rose);
+      font-style: italic;
+      display: block;
+    }
+
+    .about-num-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253,250,246,0.3);
+    }
+
+    /* CTA */
+    .cta {
+      background: #6B7A4A;
+      padding: 5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cta h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: clamp(2rem, 4vw, 4rem);
+      color: #FDFAF6;
+      line-height: 1.1;
+    }
+
+    .cta h3 em { font-style: italic; }
+
+    .cta-link {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #FDFAF6;
+      border: 1px solid rgba(253,250,246,0.5);
+      padding: 1rem 2rem;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      white-space: nowrap;
+    }
+    .cta-link:hover { background: #FDFAF6; color: var(--rose); }
+
+    footer {
+      padding: 1.8rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--sand-warm);
+    }
+
+    footer .nav-logo { font-family: 'Epilogue', sans-serif; font-size: 0.85rem; color: var(--mist); }
+
+    footer p {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: rgba(180,160,144,0.5);
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .grid-digital, .grid-analog { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .grid-digital .gi:nth-child(1), .grid-analog .gi:nth-child(3) { grid-row: span 1; }
+      .gi { height: 240px; }
+      .about { grid-template-columns: 1fr; }
+      .about-img-wrap { height: 55vw; }
+      .cta { flex-direction: column; gap: 2.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-image-wrap">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1600&q=80&fit=crop" alt="hero" />
+    </div>
+    <div class="hero-text-block">
+      <p class="hero-tag">Photography · New York</p>
+      <h1 class="hero-title">
+        without containment
+      </h1>
+      <div class="hero-meta">
+        <a href="#work">View work</a>
+        <div class="hero-line"></div>
+        <a href="#about">About the studio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <div class="intro reveal">
+    <span class="intro-label">The Studio</span>
+    <p class="intro-text">
+      without containment works across portrait, wedding, commercial, and documentary — wherever the image refuses to behave. <em>Digital precision.</em> Analog feeling.
+    </p>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="work">
+
+    <div class="gallery-section reveal">
+      <div class="gallery-section-header">
+        <div>
+          <div class="gs-num">01</div>
+          <h2 class="gs-title">Digital</h2>
+        </div>
+        <p class="gs-desc">Sensor-sharp. Controlled light. Built for commercial, editorial, and portrait work where precision is the point.</p>
+      </div>
+
+      <div class="grid-digital">
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80&fit=crop" alt="" />
+          <span class="gi-label">Portrait</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80&fit=crop" alt="" />
+          <span class="gi-label">Documentary</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=600&q=80&fit=crop" alt="" />
+          <span class="gi-label">Commercial</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80&fit=crop" alt="" />
+          <span class="gi-label">Portrait</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80&fit=crop" alt="" />
+          <span class="gi-label">Editorial</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section reveal">
+      <div class="gallery-section-header">
+        <div>
+          <div class="gs-num">02</div>
+          <h2 class="gs-title">Analog</h2>
+        </div>
+        <p class="gs-desc">35mm and medium format. Grain that earns its place. For work that knows what it loses — and doesn't mind.</p>
+      </div>
+
+      <div class="grid-analog">
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80&fit=crop" alt="" style="filter: brightness(0.88) saturate(0.65) sepia(0.25);" />
+          <span class="gi-label">Wedding</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&fit=crop" alt="" style="filter: brightness(0.85) saturate(0.6) sepia(0.3);" />
+          <span class="gi-label">Portrait</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=700&q=80&fit=crop" alt="" style="filter: brightness(0.85) saturate(0.6) sepia(0.25);" />
+          <span class="gi-label">Documentary</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=600&q=80&fit=crop" alt="" style="filter: brightness(0.88) saturate(0.65) sepia(0.2);" />
+          <span class="gi-label">Portrait</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80&fit=crop" alt="" style="filter: brightness(0.85) saturate(0.6) sepia(0.3);" />
+          <span class="gi-label">Wedding</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=600&q=80&fit=crop" alt="" style="filter: brightness(0.88) saturate(0.65) sepia(0.25);" />
+          <span class="gi-label">Portrait</span>
+        </div>
+        <div class="gi">
+          <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=600&q=80&fit=crop" alt="" style="filter: brightness(0.85) saturate(0.6) sepia(0.3);" />
+          <span class="gi-label">Documentary</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&fit=crop" alt="studio" />
+    </div>
+    <div class="about-body reveal">
+      <p class="about-tag">About the Studio</p>
+      <h2 class="about-heading">Photographs made at the <em>edge of the expected</em></h2>
+      <p>without containment is a photography studio grounded in the belief that the most honest images happen before anyone's ready — in the pause before the glance, the weight of an ordinary afternoon.</p>
+      <p>We work wherever light and people meet without pretense. Each project is a collaboration, not a transaction.</p>
+      <div class="about-divider"></div>
+      <div class="about-nums">
+        <div>
+          <span class="about-num-val">8+</span>
+          <span class="about-num-label">Years</span>
+        </div>
+        <div>
+          <span class="about-num-val">200+</span>
+          <span class="about-num-label">Sessions</span>
+        </div>
+        <div>
+          <span class="about-num-val">4</span>
+          <span class="about-num-label">Disciplines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <h3>rewilding,<br><em>one photo at a time</em></h3>
+    <a href="/cdn-cgi/l/email-protection#9ff7faf3f3f0dfe8f6ebf7f0eaebfcf0f1ebfef6f1f2faf1ebb1fcf0f2" class="cta-link">Get in touch</a>
+  </section>
+
+  <footer>
+    <span class="nav-logo">without containment</span>
+    <p>© 2025 without containment. All rights reserved.</p>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobs
